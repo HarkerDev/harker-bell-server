@@ -193,25 +193,3 @@ For the Google Assistant integration.
   "fulfillment_text": string // the beautified, embellished, condensed reponse that should be returned to the precious user
 }
 ```
-
-## `POST` /scheduler/start
-
-Starts the virtual bell scheduler. The bell will automatically be broadcasted at the start of the next class period. Super cool 10/10 would recommend
-
-#### Request
-```json
-{
-  "access_token": string
-}
-```
-
-## `POST` /scheduler/stop
-
-Stops the virtual bell scheduler.
-
-#### Request
-```json
-{
-  "access_token": string
-}
-```
