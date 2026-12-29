@@ -16,13 +16,9 @@ app.use(sentry.Handlers.requestHandler());
 app.use(express.json()); // use new built-in Express middleware
 app.use(express.urlencoded());
 mongodb.connect().then(db => {
-  console.log("Connected to DB.");
-  const scheduler = require("./scheduler");
-  
+  console.log("Connected to DB.");  
   app.use("/api", require("./api"));
   app.use("/admin", require("./admin"));
-  app.use("/scheduler", scheduler.router);
-
   app.get("/", (req, res) => {
     res.send("You found a secret page! Come work with us at <a href=\"https://dev.harker.org/join/\">dev.harker.org/join</a>.");
   });
@@ -104,13 +100,11 @@ mongodb.connect().then(db => {
           socket.emit("update schedule", schedules, lastRevision[0]._id);
         }
       });
-      socket.on("virtual bell ack", (bellEnabled, notifEnabled) => scheduler.receiveAck(bellEnabled, notifEnabled));
       socket.emit("update message", (await db.collection("misc").findOne({type: "message"})).message);
 
       const announcement = await db.collection("misc").findOne({type: "announcement"})
       socket.emit("update announcement", announcement.message, announcement.noBadge || false);
     });
-    // scheduler.scheduleNextBell();
   });
 }).catch(err => {
   console.log("bing")
